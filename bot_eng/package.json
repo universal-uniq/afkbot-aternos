@@ -1,0 +1,34 @@
+{
+  "name": "aternos24-bot",
+  "version": "1.0.0",
+  "description": "Minecraft AFK bot for Aternos built on mineflayer: auto-login, anti-AFK and random chat.",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "test": "node --check bot.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/universal-uniq/afkbot-aternos.git"
+  },
+  "keywords": [
+    "minecraft",
+    "mineflayer",
+    "bot",
+    "aternos",
+    "afk"
+  ],
+  "author": "universal-uniq",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "bugs": {
+    "url": "https://github.com/universal-uniq/afkbot-aternos/issues"
+  },
+  "homepage": "https://github.com/universal-uniq/afkbot-aternos#readme",
+  "dependencies": {
+    "mineflayer": "^4.39.0"
+  }
+}

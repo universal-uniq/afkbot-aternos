@@ -21,7 +21,7 @@ npm start
 | Переменная | По умолчанию | Что это |
 |---|---|---|
 | `MC_HOST` | `YouServer.aternos.me` | Адрес сервера |
-| `MC_PORT` | `25565` | Порт сервера (в Aternos меняется) |
+| `MC_PORT` | `25565` | Порт сервера (в Aternos меняется иногда) |
 | `MC_USERNAME` | `aternos24bot` | Ник бота |
 | `MC_VERSION` | `1.16.5` | Должна совпадать с версией сервера |
 | `MC_PASSWORD` | `pass67word` | Пароль для `/login` и `/register` |

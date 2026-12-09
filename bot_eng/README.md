@@ -21,7 +21,7 @@ Fill in `.env` before starting. `Ctrl+C` stops the bot.
 | Variable | Default | Description |
 |---|---|---|
 | `MC_HOST` | `YouServer.aternos.me` | Server address |
-| `MC_PORT` | `25565` | Server port (Aternos changes it) |
+| `MC_PORT` | `25565` | Server port (Sometimes Aternos makes changes) |
 | `MC_USERNAME` | `aternos24bot` | Bot nickname |
 | `MC_VERSION` | `1.16.5` | Must match the server version |
 | `MC_PASSWORD` | `pass67word` | Password for `/login` and `/register` |

@@ -460,6 +460,16 @@ function startHealthServer() {
   });
 }
 
+function printStartupHints() {
+  console.log('[+] Подсказки:');
+  console.log('    - Настройки: .env или переменные хостинга.');
+  console.log('    - Проверь MC_HOST, MC_PORT, MC_USERNAME, MC_PASSWORD.');
+  console.log('    - MC_VERSION должна совпадать; проверь текущие MC_PORT/MC_HOST в Aternos, если не подключается.');
+  console.log('    - MC_REGISTERED=true, если аккаунт уже создан.');
+  console.log('    - Фразы: phrases.json. MC_CHAT_TEXTS="а|б" заменит их.');
+  console.log('    - Запускай только одну копию с этим ником.');
+}
+
 function shutdown(signal) {
   if (state.shuttingDown) return;
   state.shuttingDown = true;
@@ -509,6 +519,7 @@ if (globalThis.__aternosBotStarted) {
   console.log('[=] Бот уже запущен в этом процессе');
 } else {
   globalThis.__aternosBotStarted = true;
+  printStartupHints();
   startHealthServer();
   connect();
 }

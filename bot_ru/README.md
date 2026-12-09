@@ -21,12 +21,12 @@ npm start
 | Переменная | По умолчанию | Что это |
 |---|---|---|
 | `MC_HOST` | `YouServer.aternos.me` | Адрес сервера |
-| `MC_PORT` | `25565` | Порт сервера (в Aternos меняется иногда) |
+| `MC_PORT` | `25565` | Порт сервера (смотри текущий в Aternos) |
 | `MC_USERNAME` | `aternos24bot` | Ник бота |
 | `MC_VERSION` | `1.16.5` | Должна совпадать с версией сервера |
 | `MC_PASSWORD` | `pass67word` | Пароль для `/login` и `/register` |
 | `MC_REGISTERED` | `false` | `true`, если аккаунт уже создан |
-| `MC_AUTH` | `offline` | `offline`, `microsoft` или `mojang` |
+| `MC_AUTH` | `offline` | Только `offline` |
 
 Фразы для чата — в `phrases.json`. `MC_CHAT_TEXTS="привет|как дела"` заменит их.
 
@@ -43,5 +43,5 @@ npm start
 - Поставь `MC_REGISTERED=true`, если аккаунт уже создан.
 - `MC_VERSION` должна совпадать с сервером.
 - Запускай только одну копию с этим ником.
-- После перезапуска Aternos меняет порт — обнови `MC_PORT`.
+- Если не подключается, посмотри текущий порт в Aternos и обнови `MC_PORT`.
 - Если сервер ещё грузится, бот будет пробовать до победного.

@@ -460,6 +460,16 @@ function startHealthServer() {
   });
 }
 
+function printStartupHints() {
+  console.log('[+] Hints:');
+  console.log('    - Settings: edit .env or hosting variables.');
+  console.log('    - Check MC_HOST, MC_PORT, MC_USERNAME, MC_PASSWORD.');
+  console.log('    - MC_VERSION must match; check current MC_PORT/MC_HOST in Aternos if connection fails.');
+  console.log('    - MC_REGISTERED=true if the account already exists.');
+  console.log('    - Chat phrases: edit phrases.json. MC_CHAT_TEXTS="a|b" replaces it.');
+  console.log('    - Run only one bot copy with this nickname.');
+}
+
 function shutdown(signal) {
   if (state.shuttingDown) return;
   state.shuttingDown = true;
@@ -509,6 +519,7 @@ if (globalThis.__aternosBotStarted) {
   console.log('[=] The bot is already running in this process');
 } else {
   globalThis.__aternosBotStarted = true;
+  printStartupHints();
   startHealthServer();
   connect();
 }

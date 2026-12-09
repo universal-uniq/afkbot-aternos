@@ -21,12 +21,12 @@ Fill in `.env` before starting. `Ctrl+C` stops the bot.
 | Variable | Default | Description |
 |---|---|---|
 | `MC_HOST` | `YouServer.aternos.me` | Server address |
-| `MC_PORT` | `25565` | Server port (Sometimes Aternos makes changes) |
+| `MC_PORT` | `25565` | Server port (copy current value from Aternos) |
 | `MC_USERNAME` | `aternos24bot` | Bot nickname |
 | `MC_VERSION` | `1.16.5` | Must match the server version |
 | `MC_PASSWORD` | `pass67word` | Password for `/login` and `/register` |
 | `MC_REGISTERED` | `false` | `true` if the account already exists |
-| `MC_AUTH` | `offline` | `offline`, `microsoft` or `mojang` |
+| `MC_AUTH` | `offline` | Only `offline` |
 
 Chat phrases are in `phrases.json`. Set `MC_CHAT_TEXTS="hello|hi"` to replace them.
 
@@ -43,5 +43,5 @@ The rest are in `.env.example`. How the code works is described in [EXPLANATION.
 - Set `MC_REGISTERED=true` if the account already exists.
 - `MC_VERSION` must match the server.
 - Run only one bot with this nickname.
-- Aternos changes the port after a restart — update `MC_PORT`.
+- Check the current port in Aternos after a restart — update `MC_PORT` if it changed.
 - If the server is still starting, the bot will keep trying.

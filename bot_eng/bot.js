@@ -63,7 +63,7 @@ const CONFIG = {
   username: envStr('MC_USERNAME', 'aternos24bot'),
   version: envStr('MC_VERSION', '1.16.5'),
   password: envStr('MC_PASSWORD', 'pass67word'),
-  auth: envStr('MC_AUTH', 'offline'),
+  auth: 'offline',
   registered: envBool('MC_REGISTERED', false),
 
   moveEnabled: envBool('MC_MOVE_ENABLED', true),
@@ -353,48 +353,46 @@ function startAntiAfk(gen) {
   }
   if (state.afkTimer) return;
 
+  // Movement is deliberately "boring": anticheats like Grim compare movement
+  // packets with their own physics, and jerks/jumps/sprint cause false flags.
+  let moving = false;
+
   const tick = () => {
     const bot = state.bot;
     if (!bot || !isCurrent(gen) || !state.playing || !bot.entity) return;
+    if (moving || !bot.entity.onGround) return;
+
+    // Sometimes just stand still: non-stop movement looks more suspicious.
+    if (Math.random() < 0.2) return;
 
     try {
-      const yaw = Math.random() * Math.PI * 2;
-      const pitch = (Math.random() - 0.5) * 0.8;
+      // Turn in small steps, no sudden camera snap.
+      const yaw = (bot.entity.yaw || 0) + (Math.random() - 0.5) * (Math.PI / 3);
+      const pitch = (Math.random() - 0.5) * 0.2;
       bot.look(yaw, pitch, true);
 
-      const directions = ['forward', 'forward', 'left', 'right', 'back'];
+      // No "back": instant direction reversal is what anticheats flag.
+      const directions = ['forward', 'forward', 'forward', 'left', 'right'];
       const dir = directions[Math.floor(Math.random() * directions.length)];
-      const walkTime = 1000 + Math.random() * 2500;
+      const walkTime = 500 + Math.random() * 700;
 
+      moving = true;
       bot.setControlState(dir, true);
-      if (Math.random() > 0.5) bot.setControlState('sprint', true);
 
       setTimeout(() => {
+        moving = false;
         const active = state.bot;
         if (!active || active !== bot) return;
         try {
           active.setControlState(dir, false);
-          active.setControlState('sprint', false);
         } catch (err) {
           // The bot has already disconnected.
         }
       }, walkTime);
 
-      if (Math.random() > 0.5) {
-        bot.setControlState('jump', true);
-        setTimeout(() => {
-          const active = state.bot;
-          if (!active || active !== bot) return;
-          try {
-            active.setControlState('jump', false);
-          } catch (err) {
-            // Ignore.
-          }
-        }, 300);
-      }
-
-      if (Math.random() > 0.8) bot.swingArm('right');
+      if (Math.random() > 0.9) bot.swingArm('right');
     } catch (err) {
+      moving = false;
       console.log('[afk] Error:', err.message);
     }
   };

@@ -35,7 +35,7 @@ Movement and chat start after a successful login message or 5 seconds after the 
 
 `startActivity()` runs once per connection:
 
-- anti-AFK: random head movement, walking for 1–3.5 seconds, occasional jump and arm swing every `MC_AFK_INTERVAL`;
+- anti-AFK: gentle turns and short calm walking for 0.5–1.2 seconds, with no jumps, sprint or sharp reversals, occasional arm swing every `MC_AFK_INTERVAL`;
 - chat: a random phrase from `phrases.json`, or `MC_CHAT_TEXTS` if set, every `MC_CHAT_INTERVAL`.
 
 Timers stop on disconnect so they do not touch a dead bot.

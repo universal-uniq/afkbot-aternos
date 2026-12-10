@@ -8,3 +8,7 @@ Minecraft AFK bot for Aternos on mineflayer. Two self-contained builds:
 Each folder has everything needed: `npm install`, copy `.env.example` to `.env`, then `npm start`.
 
 License: MIT.
+
+
+The bot may produce errors like these
+Бот может выдавать такие ошибки<img width="672" height="358" alt="2026-12-10_07 07 57" src="https://github.com/user-attachments/assets/338111bd-bc9d-419d-80d3-ffdb496b5cba" />

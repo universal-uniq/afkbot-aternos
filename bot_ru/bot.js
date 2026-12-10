@@ -58,11 +58,11 @@ function envBool(name, fallback) {
 }
 
 const CONFIG = {
-  host: envStr('MC_HOST', 'YouServer.aternos.me'),
-  port: envInt('MC_PORT', 25565),
-  username: envStr('MC_USERNAME', 'aternos24bot'),
-  version: envStr('MC_VERSION', '1.16.5'),
-  password: envStr('MC_PASSWORD', 'pass67word'),
+  host: envStr('MC_HOST', 'YouServer.aternos.me'), // Вот суда ваш айпи пишите 
+  port: envInt('MC_PORT', 25565), // ваш порт 
+  username: envStr('MC_USERNAME', 'aternos24bot'), // юзернейм
+  version: envStr('MC_VERSION', '1.16.5'), // версия майнкрафта
+  password: envStr('MC_PASSWORD', 'pass67word'), // пароль от акк типо /register pass67word
   auth: 'offline',
   registered: envBool('MC_REGISTERED', false),
 

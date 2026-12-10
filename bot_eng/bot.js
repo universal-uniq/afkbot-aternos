@@ -58,11 +58,11 @@ function envBool(name, fallback) {
 }
 
 const CONFIG = {
-  host: envStr('MC_HOST', 'YouServer.aternos.me'),
-  port: envInt('MC_PORT', 25565),
-  username: envStr('MC_USERNAME', 'aternos24bot'),
-  version: envStr('MC_VERSION', '1.16.5'),
-  password: envStr('MC_PASSWORD', 'pass67word'),
+  host: envStr('MC_HOST', 'YouServer.aternos.me'), // you ip server
+  port: envInt('MC_PORT', 25565), // server port 
+  username: envStr('MC_USERNAME', 'aternos24bot'), //minecraft username
+  version: envStr('MC_VERSION', '1.16.5'), //version minecraft 
+  password: envStr('MC_PASSWORD', 'pass67word'), //password /register pass67word 
   auth: 'offline',
   registered: envBool('MC_REGISTERED', false),
 
